@@ -1177,10 +1177,13 @@
 			<h4>今回のプロジェクトでの使用例</h4>
 			
 			<p><strong>1. ヘッダーのレイアウト</strong></p>
-			<pre><code class="css"><span class="selector">.header</span> {
+			<p>ロゴ・メニューボタン・ナビゲーションの直接の親である <code>.header-inner</code> に指定して、両端に配置しています（上の「基本的な使い方」のコードそのものです）。</p>
+			<pre><code class="css"><span class="selector">.header-inner</span> {
   <span class="prop">display</span>: <span class="val">flex</span>;
-  <span class="prop">justify-content</span>: <span class="val">center</span>; <span class="comment">/* 水平中央揃え */</span>
+  <span class="prop">justify-content</span>: <span class="val">space-between</span>; <span class="comment">/* ロゴは左端、メニューは右端 */</span>
   <span class="prop">align-items</span>: <span class="val">center</span>; <span class="comment">/* 垂直中央揃え */</span>
+  <span class="prop">max-width</span>: <span class="val">1160px</span>; <span class="comment">/* 中身の最大幅 */</span>
+  <span class="prop">margin</span>: <span class="val">0 auto</span>; <span class="comment">/* 中央に配置 */</span>
 }</code></pre>
 			
 			<p><strong>2. ナビゲーションメニュー（PC表示）</strong></p>
