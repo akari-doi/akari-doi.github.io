@@ -441,6 +441,7 @@
 						<li><a href="#position-sticky">position: sticky によるヘッダー固定</a></li>
 						<li><a href="#abs-position">ハンバーガーメニューの3本線（position: absolute と display）</a></li>
 						<li><a href="#nth-child">nth-child による要素の選択</a></li>
+						<li><a href="#not-first-child">:not(:first-child) で記事の間をあける</a></li>
 						<li><a href="#transform-center">transform による中央配置</a></li>
 						<li><a href="#transition">transition によるアニメーション</a></li>
 						<li><a href="#dvh">100vh ではなく 100dvh を使う理由</a></li>
@@ -966,6 +967,37 @@
 			</div>
 
 
+			<h3 id="not-first-child">:not(:first-child) で記事の間をあける</h3>
+			<p>News の記事と記事の間をあけるために、<strong>2つ目以降の記事にだけ</strong> <code>margin-top</code> をつけています。</p>
+			<pre><code class="css"><span class="selector">.news-item</span> {
+  <span class="selector">&amp;:not(:first-child)</span> {
+    <span class="prop">margin-top</span>: <span class="val">30px</span>;
+  }
+}</code></pre>
+			<ul>
+				<li><code>:first-child</code> … 親の中で最初の子</li>
+				<li><code>:not( )</code> … カッコの中の条件<strong>以外</strong></li>
+				<li><code>:not(:first-child)</code> … 最初の子以外＝2つ目以降</li>
+			</ul>
+			<p>すべての記事に <code>margin-top</code> をつけると、1つ目の記事の上にも余白ができてしまいます。最初の記事だけを除くことで、「記事と記事の間」だけに余白ができます。</p>
+			<p><code>:not()</code> は「〜以外」を表す道具なので、たとえば <code>li:not(:last-child)</code>（最後以外に区切り線）のように、いろいろな場面で使えます。</p>
+
+			<h4>隣接セレクタでも書けます</h4>
+			<pre><code class="css"><span class="selector">.news-item + .news-item</span> {
+  <span class="prop">margin-top</span>: <span class="val">30px</span>;
+}</code></pre>
+			<p><code>A + B</code> は「A の<strong>直後にある</strong> B」という意味です。1つ目の記事の前には記事がないので、これでも2つ目以降だけに余白をつけられます。</p>
+
+			<div class="reference-links">
+				<div class="reference-links-title">📚 参考リンク</div>
+				<ul>
+					<li><a href="https://developer.mozilla.org/ja/docs/Web/CSS/:not" target="_blank" rel="noopener">MDN: :not()</a></li>
+					<li><a href="https://developer.mozilla.org/ja/docs/Web/CSS/:first-child" target="_blank" rel="noopener">MDN: :first-child</a></li>
+					<li><a href="https://developer.mozilla.org/ja/docs/Web/CSS/Next-sibling_combinator" target="_blank" rel="noopener">MDN: 次兄弟結合子（+）</a></li>
+				</ul>
+			</div>
+
+
 			<h3 id="transform-center">transform による中央配置（ハンバーガーメニューの実装）</h3>
 			<p>ハンバーガーメニューの3本線を実装する際、真ん中の線を正確に垂直中央に配置する方法として、<code>transform: translateY(-50%)</code> を使用しています。</p>
 			
@@ -1192,11 +1224,17 @@
   <span class="prop">column-gap</span>: <span class="val">30px</span>; <span class="comment">/* 列の間隔 */</span>
 }</code></pre>
 			
-			<p><strong>3. ニュースコンテンツ</strong></p>
-			<pre><code class="css"><span class="selector">.news-contents</span> {
+			<p><strong>3. フッターメニュー</strong></p>
+			<p>スマホでは縦、PCでは横に並べます。PCで横並びにすることが決まっているので、スマホのときから flex にしておき、向きだけを切り替えています。</p>
+			<pre><code class="css"><span class="selector">.footer-menu</span> {
   <span class="prop">display</span>: <span class="val">flex</span>;
-  <span class="prop">flex-direction</span>: <span class="val">column</span>; <span class="comment">/* 縦方向に配置 */</span>
-  <span class="prop">row-gap</span>: <span class="val">30px</span>; <span class="comment">/* 行の間隔 */</span>
+  <span class="prop">flex-direction</span>: <span class="val">column</span>; <span class="comment">/* スマホは縦方向に配置 */</span>
+  <span class="prop">gap</span>: <span class="val">10px 0</span>; <span class="comment">/* 行の間隔 */</span>
+
+  <span class="selector">@media (width &gt;= 769px)</span> {
+    <span class="prop">flex-direction</span>: <span class="val">row</span>; <span class="comment">/* PCは横方向に配置 */</span>
+    <span class="prop">gap</span>: <span class="val">0 30px</span>;
+  }
 }</code></pre>
 			
 			<h4>主なプロパティ</h4>
