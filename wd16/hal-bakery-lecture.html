@@ -1245,6 +1245,13 @@
 				<li><strong>align-items:</strong> 交差軸方向の配置（<code>center</code>, <code>flex-start</code> など）</li>
 				<li><strong>gap / column-gap / row-gap:</strong> 要素間の間隔</li>
 			</ul>
+
+			<h4>column にすると縦横が入れ替わる</h4>
+			<p><code>justify-content</code> は<strong>並べる向き</strong>、<code>align-items</code> は<strong>それと直角の向き</strong>に効きます。なので <code>flex-direction</code> を変えると、効く方向も入れ替わります。</p>
+			<pre><code>row（横並び・初期値）     column（縦並び）
+justify-content → 左右   justify-content → 上下
+align-items     → 上下   align-items     → 左右</code></pre>
+			<p>このサイトでは、Pick Up のカード（<code>.pick-up-item</code>）が <code>column-reverse</code>（縦並び）なので、<code>justify-content: flex-end</code> が<strong>上下方向</strong>に効いています（<a href="#flex-column-reverse">視覚的な順序の変更</a>を参照）。</p>
 			
 			<div class="reference-links">
 				<div class="reference-links-title">📚 参考リンク</div>
