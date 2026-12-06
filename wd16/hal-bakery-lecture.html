@@ -1361,6 +1361,7 @@ align-items     → 上下   align-items     → 左右</code></pre>
 			</ul>
 			
 			<p>この記法を使うことで、影を薄く柔らかく表現できます。影に透明度を持たせることで、背景が透けて見え、より自然な立体感を演出できます。</p>
+			<p><code>rgba(76, 49, 13, 0.1)</code> と書いても同じ色です。昔は透明度を付けるときに <code>rgba()</code> を使い、カンマで区切って書いていました。今は <code>rgb()</code> でもスラッシュの後ろに透明度を書けるので、<code>rgba()</code> は <code>rgb()</code> の別名のような扱いです。どちらで書いても動きます（透明度は <code>10%</code> でも <code>0.1</code> でも同じ意味です）。</p>
 
 			<h4>color-mix() でも書けます</h4>
 			<pre><code class="css"><span class="prop">box-shadow</span>: <span class="val">2px 2px 4px color-mix(in srgb, var(--main) 10%, transparent)</span>;</code></pre>
