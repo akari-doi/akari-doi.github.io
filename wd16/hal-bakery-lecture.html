@@ -1361,6 +1361,10 @@ align-items     → 上下   align-items     → 左右</code></pre>
 			</ul>
 			
 			<p>この記法を使うことで、影を薄く柔らかく表現できます。影に透明度を持たせることで、背景が透けて見え、より自然な立体感を演出できます。</p>
+
+			<h4>color-mix() でも書けます</h4>
+			<pre><code class="css"><span class="prop">box-shadow</span>: <span class="val">2px 2px 4px color-mix(in srgb, var(--main) 10%, transparent)</span>;</code></pre>
+			<p>これでも同じ色になります。こちらは CSS 変数を使うので、メインカラーを変えると影の色もいっしょに変わります。このサンプルでは、よく見かける <code>rgb()</code> の書き方も読めるように、あえて両方を使っています（<a href="#color-mix">color-mix による色の透明化</a>も参照）。</p>
 			
 			<div class="reference-links">
 				<div class="reference-links-title">📚 参考リンク</div>
