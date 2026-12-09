@@ -783,6 +783,7 @@
 			<ul>
 				<li>単純な子孫セレクタ（例：<code>.card .card-title</code>）の場合、<code>&</code> を省略してそのまま入れ子にできます（リラックス構文）。</li>
 				<li><code>:hover</code> などの疑似クラスや、クラスをつなげて記述する場合（例：<code>.card.active</code>）は、Sassと同様に <code>&</code>（親セレクタ自身）を使って記述します。</li>
+				<li>入れ子の中に、さらに入れ子を書くこともできます。ハンバーガーボタンでは <code>&amp;.active { }</code> の中に3本線（<code>span:nth-child(1)</code>〜<code>(3)</code>）をまとめて書いています。</li>
 			</ul>
 			<p class="comment">※注意：SassのBEM記法でよく使われる「文字列結合」（例：<code>&__element</code> と書いて <code>.block__element</code> を生成する機能）は、標準CSSのネストでは<strong>使用できません</strong>。</p>
 			<div class="reference-links">
@@ -815,7 +816,7 @@
 			<pre><code class="css"><span class="selector">.header</span> {
   <span class="prop">position</span>: <span class="val">sticky</span>;
   <span class="prop">top</span>: <span class="val">0</span>;
-  <span class="prop">z-index</span>: <span class="val">2</span>;
+  <span class="prop">z-index</span>: <span class="val">10</span>;
 }</code></pre>
 			
 			<h4>sticky の動作</h4>
@@ -826,14 +827,11 @@
 			</ul>
 			
 			<h4>z-index の役割</h4>
-			<p><code>z-index: 2</code>は、重なり順（奥行き）を制御します。数値が大きいほど手前に表示されます。ヘッダーが他のコンテンツの上に表示されるように設定しています。</p>
+			<p><code>z-index: 10</code>は、重なり順（奥行き）を制御します。数値が大きいほど手前に表示されます。ヘッダーが他のコンテンツの上に表示されるように設定しています。</p>
+			<p><code>1</code> でも足りますが、あとから本文側で <code>z-index</code> を使う要素（スライダーの矢印など）が出てきても負けないよう、少し大きめにしています。</p>
 			
-			<p><strong>今回の重なり順:</strong></p>
-			<ul>
-				<li>ヘッダー: <code>z-index: 2</code></li>
-				<li>ナビゲーション: <code>z-index: 10</code></li>
-				<li>その他のコンテンツ: デフォルト（<code>z-index: auto</code>）</li>
-			</ul>
+			<p>指定がないと、HTMLで後ろに書かれた要素ほど手前に描かれます。今回のサイトでは、<code>position: relative</code> が付いたフッターのリンクや、ホバーで <code>opacity</code> が変わったボタンが、スクロールしたときにヘッダーの上に出てしまいます。</p>
+			<p>スマホのスライドメニュー（<code>.header-nav</code>）は <code>.header</code> の中にあるので、ヘッダーと一緒に手前に表示されます。メニュー側に <code>z-index</code> を書く必要はありません。</p>
 			
 			<div class="reference-links">
 				<div class="reference-links-title">📚 参考リンク</div>
@@ -1090,22 +1088,25 @@
   <span class="prop">transition</span>: <span class="val">all 0.3s ease-in-out</span>;
 }
 
-<span class="comment">/* 1本目：上から中央へ移動して45度回転 */</span>
-<span class="selector">.sp-menu.active span:nth-child(1)</span> {
-  <span class="prop">top</span>: <span class="val">50%</span>;
-  <span class="prop">transform</span>: <span class="val">translateY(-50%) rotate(45deg)</span>;
-}
+<span class="selector">.sp-menu.active</span> {
+  <span class="comment">/* 1本目：上から中央へ移動して45度回転 */</span>
+  <span class="selector">span:nth-child(1)</span> {
+    <span class="prop">top</span>: <span class="val">50%</span>;
+    <span class="prop">transform</span>: <span class="val">translateY(-50%) rotate(45deg)</span>;
+  }
 
-<span class="comment">/* 2本目：透明になる */</span>
-<span class="selector">.sp-menu.active span:nth-child(2)</span> {
-  <span class="prop">opacity</span>: <span class="val">0</span>;
-}
+  <span class="comment">/* 2本目：透明になる */</span>
+  <span class="selector">span:nth-child(2)</span> {
+    <span class="prop">opacity</span>: <span class="val">0</span>;
+  }
 
-<span class="comment">/* 3本目：下から中央へ移動して-45度回転 */</span>
-<span class="selector">.sp-menu.active span:nth-child(3)</span> {
-  <span class="prop">bottom</span>: <span class="val">50%</span>;
-  <span class="prop">transform</span>: <span class="val">translateY(50%) rotate(-45deg)</span>;
+  <span class="comment">/* 3本目：下から中央へ移動して-45度回転 */</span>
+  <span class="selector">span:nth-child(3)</span> {
+    <span class="prop">bottom</span>: <span class="val">50%</span>;
+    <span class="prop">transform</span>: <span class="val">translateY(50%) rotate(-45deg)</span>;
+  }
 }</code></pre>
+			<p>サンプルでは <code>.sp-menu</code> の中で <code>&amp;.active { }</code> と書き、その中に3本ぶんをまとめています（<a href="#css-nesting">CSSのネスト</a>）。<code>.sp-menu.active</code> を毎回書かずに済みます。</p>
 			
 			<p>この例では、<code>transition: all 0.3s</code> としているため、<code>top</code>, <code>bottom</code>, <code>transform</code>, <code>opacity</code> のすべての変化がアニメーションします。</p>
 			
