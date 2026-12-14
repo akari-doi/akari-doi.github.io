@@ -252,6 +252,38 @@
 			white-space: nowrap; /* 文字が折り返されないようにする */
 		}
 
+		/* Full Width：padding の実際の動き（iframe の中の vw は iframe の幅になる） */
+		.fw-demo {
+			margin: 20px 0;
+		}
+
+		.fw-demo-title {
+			margin-bottom: 6px;
+			font-weight: bold;
+		}
+
+		.fw-demo-resize {
+			/* 右下の角をドラッグして幅を変えられるようにする */
+			resize: horizontal;
+			overflow: hidden;
+			width: 100%;
+			min-width: 260px;
+			max-width: 100%;
+			border: 2px solid #333;
+			background: #f1efec;
+		}
+
+		.fw-demo-frame {
+			display: block;
+			width: 100%;
+			height: 210px;
+			border: 0;
+		}
+
+		.fw-demo pre {
+			margin-top: 8px;
+		}
+
 		/* 画面幅（viewport）を疑似的に表現する枠 */
 		.demo-viewport {
 			border: 2px solid #333;
@@ -1461,6 +1493,51 @@ align-items     → 上下   align-items     → 左右</code></pre>
 				<li><strong>補足（padding）:</strong> 背景だけを広げて、中のテキストなどは元のコンテナ幅（中央）に収めたい場合は、<code>padding</code> に逆の計算式 <code>calc(50vw - 50%)</code> を指定して内側に押し戻します。</li>
 			</ol>
 			<img src="full-width-img.png" alt="仮にウインドウ幅が1200pxだった場合の解説図" style="max-width: 100%; border: 1px solid #ccc;">
+
+			<h4>padding で中身をコンテナ幅に戻す（実際の動き）</h4>
+			<p>実務では「背景色や背景画像は画面いっぱいに広げたいけれど、中の文章は他のセクションと同じ幅にそろえたい」という場面がよくあります。そのときに使うのが <code>padding: 0 calc(50vw - 50%);</code> です。</p>
+			<p>下の2つは、同じ HTML に <code>padding</code> があるかないかだけが違います。<strong>右下の角をドラッグすると画面幅を変えられる</strong>ので、幅を変えても文字の位置が赤い点線（コンテナ）にそろい続けることを確かめてみてください。</p>
+			<div class="fw-demo">
+				<p class="fw-demo-title">① margin だけ（padding なし）</p>
+				<div class="fw-demo-resize"><iframe class="fw-demo-frame" title="margin だけで全幅にした例" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;style&gt;
+*{box-sizing:border-box;margin:0}
+body{font-family:&quot;Zen Kaku Gothic New&quot;,sans-serif;font-size:13px;line-height:1.6;color:#333;background:#f1efec;padding:14px 0 18px}
+.inner{max-width:240px;margin:0 auto;outline:2px dashed #c0392b}
+.label{font-size:11px;font-weight:bold;color:#c0392b}
+.full{width:100vw;margin:8px calc(50% - 50vw) 0;padding:12px 0;background:#496057;color:#fff}
+.full.with-padding{padding:12px calc(50vw - 50%)}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class=&quot;inner&quot;&gt;
+&lt;p class=&quot;label&quot;&gt;コンテナ（max-width: 240px）&lt;/p&gt;
+&lt;p&gt;ここは普通の文章です。コンテナの幅に収まっています。&lt;/p&gt;
+&lt;div class=&quot;full&quot;&gt;背景も文字も画面いっぱいに広がるので、文字が画面の端から端まで届いてしまいます。&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe></div>
+				<pre><code class="css"><span class="prop">width</span>: <span class="val">100vw</span>;
+<span class="prop">margin</span>: <span class="val">0 calc(50% - 50vw)</span>;</code></pre>
+			</div>
+			<div class="fw-demo">
+				<p class="fw-demo-title">② margin ＋ padding</p>
+				<div class="fw-demo-resize"><iframe class="fw-demo-frame" title="padding で中身をコンテナ幅に戻した例" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;style&gt;
+*{box-sizing:border-box;margin:0}
+body{font-family:&quot;Zen Kaku Gothic New&quot;,sans-serif;font-size:13px;line-height:1.6;color:#333;background:#f1efec;padding:14px 0 18px}
+.inner{max-width:240px;margin:0 auto;outline:2px dashed #c0392b}
+.label{font-size:11px;font-weight:bold;color:#c0392b}
+.full{width:100vw;margin:8px calc(50% - 50vw) 0;padding:12px 0;background:#496057;color:#fff}
+.full.with-padding{padding:12px calc(50vw - 50%)}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class=&quot;inner&quot;&gt;
+&lt;p class=&quot;label&quot;&gt;コンテナ（max-width: 240px）&lt;/p&gt;
+&lt;p&gt;ここは普通の文章です。コンテナの幅に収まっています。&lt;/p&gt;
+&lt;div class=&quot;full with-padding&quot;&gt;背景は画面いっぱいですが、文字はコンテナの幅（赤い点線）にそろったままです。&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe></div>
+				<pre><code class="css"><span class="prop">width</span>: <span class="val">100vw</span>;
+<span class="prop">margin</span>: <span class="val">0 calc(50% - 50vw)</span>;
+<span class="prop">padding</span>: <span class="val">0 calc(50vw - 50%)</span>; <span class="comment">/* 中身をコンテナ幅に戻す */</span></code></pre>
+			</div>
+			<p><strong>なぜ戻るのか:</strong> <code>padding</code> の計算式は <code>margin</code> の符号を逆にしたものです。上の図のようにウインドウ幅が1200px、コンテナが1000pxなら、<code>margin</code> は <code>-100px</code>（外へ100px広げる）、<code>padding</code> は <code>100px</code>（内へ100px戻す）になります。広げた分だけ内側に戻すので、中身はちょうど元のコンテナの位置に収まります。</p>
+			<p class="comment">※ <code>width: 100vw</code> に <code>padding</code> を足しても幅が増えないのは、<code>box-sizing: border-box</code>（destyle.css で指定済み）のおかげです。<code>content-box</code> のままだと、padding の分だけはみ出してしまいます。</p>
 			<div class="reference-links">
 				<div class="reference-links-title">📚 参考リンク</div>
 				<ul>
