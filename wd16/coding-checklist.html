@@ -1016,7 +1016,7 @@ footer {
         <pre><code>/* 共通クラス */
 .container {
   max-width: 1200px;
-  margin: 0 auto;
+  margin-inline: auto;  /* margin-left: auto; と margin-right: auto; を指定したのと同じ */
   padding: 0 20px;
 }
 
@@ -1084,7 +1084,7 @@ footer {
         <div class="example-title"><span class="pill">OK</span>良い例</div>
         <pre><code>.container {
   max-width: 1200px;  /* 画面幅に応じて縮小される */
-  margin: 0 auto;
+  margin-inline: auto;  /* margin-left: auto; と margin-right: auto; を指定したのと同じ */
 }</code></pre>
       </div>
       </div>
@@ -1282,7 +1282,7 @@ footer {
         <div class="example-title"><span class="pill">OK</span>良い例</div>
         <pre><code>.box {
   padding: 20px 0;
-  margin: 0 auto;  /* 中央寄せならmarginでauto */
+  margin-inline: auto;  /* 中央寄せならmarginでauto（margin-left: auto; と margin-right: auto; を指定したのと同じ） */
 }</code></pre>
       </div>
       </div>

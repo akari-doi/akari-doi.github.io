@@ -1248,7 +1248,7 @@
   <span class="prop">justify-content</span>: <span class="val">space-between</span>; <span class="comment">/* ロゴは左端、メニューは右端 */</span>
   <span class="prop">align-items</span>: <span class="val">center</span>; <span class="comment">/* 垂直中央揃え */</span>
   <span class="prop">max-width</span>: <span class="val">1160px</span>; <span class="comment">/* 中身の最大幅 */</span>
-  <span class="prop">margin</span>: <span class="val">0 auto</span>; <span class="comment">/* 中央に配置 */</span>
+  <span class="prop">margin-inline</span>: <span class="val">auto</span>; <span class="comment">/* 中央に配置（margin-left: auto; と margin-right: auto; を指定したのと同じ） */</span>
 }</code></pre>
 			
 			<p><strong>2. ナビゲーションメニュー（PC表示）</strong></p>
@@ -1502,7 +1502,7 @@ align-items     → 上下   align-items     → 左右</code></pre>
 				<div class="fw-demo-resize"><iframe class="fw-demo-frame" title="margin だけで全幅にした例" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;style&gt;
 *{box-sizing:border-box;margin:0}
 body{font-family:&quot;Zen Kaku Gothic New&quot;,sans-serif;font-size:13px;line-height:1.6;color:#333;background:#f1efec;padding:14px 0 18px}
-.inner{max-width:240px;margin:0 auto;outline:2px dashed #c0392b}
+.inner{max-width:240px;margin-inline:auto;outline:2px dashed #c0392b}
 .label{font-size:11px;font-weight:bold;color:#c0392b}
 .full{width:100vw;margin:8px calc(50% - 50vw) 0;padding:12px 0;background:#496057;color:#fff}
 .full.with-padding{padding:12px calc(50vw - 50%)}
@@ -1521,7 +1521,7 @@ body{font-family:&quot;Zen Kaku Gothic New&quot;,sans-serif;font-size:13px;line-
 				<div class="fw-demo-resize"><iframe class="fw-demo-frame" title="padding で中身をコンテナ幅に戻した例" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;style&gt;
 *{box-sizing:border-box;margin:0}
 body{font-family:&quot;Zen Kaku Gothic New&quot;,sans-serif;font-size:13px;line-height:1.6;color:#333;background:#f1efec;padding:14px 0 18px}
-.inner{max-width:240px;margin:0 auto;outline:2px dashed #c0392b}
+.inner{max-width:240px;margin-inline:auto;outline:2px dashed #c0392b}
 .label{font-size:11px;font-weight:bold;color:#c0392b}
 .full{width:100vw;margin:8px calc(50% - 50vw) 0;padding:12px 0;background:#496057;color:#fff}
 .full.with-padding{padding:12px calc(50vw - 50%)}
